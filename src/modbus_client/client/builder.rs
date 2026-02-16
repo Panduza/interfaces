@@ -1,6 +1,6 @@
 use std::time::Duration;
 
-use panduza_helpers::PzaMqttClient;
+use panduza_mqtt::PzaMqttClient;
 
 use crate::modbus_client::ModbusClientClient;
 

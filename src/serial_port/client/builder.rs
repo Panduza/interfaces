@@ -1,5 +1,5 @@
 use super::SerialPortClient;
-use panduza_helpers::PzaMqttClient;
+use panduza_mqtt::PzaMqttClient;
 
 #[derive(Default)]
 /// Builder pattern for creating SerialPortClient instances

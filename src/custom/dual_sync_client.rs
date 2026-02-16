@@ -1,6 +1,6 @@
 use crate::payloads::{ErrorPayload, JsonPayload, PzaPayload};
 use anyhow::anyhow;
-use panduza_helpers::PzaMqttClient;
+use panduza_mqtt::PzaMqttClient;
 use std::{fmt::Debug, sync::Arc};
 use tokio::sync::broadcast::Receiver as BroadcastReceiver;
 

@@ -3,12 +3,6 @@ name = "panduza-interfaces"
 version = "0.1.0"
 edition = "2021"
 
-
-[lib]
-path = "src/lib.rs"
-name = "panduza_interfaces"
-
-
 [dependencies]
 
 # ---
@@ -39,3 +33,6 @@ rumqttc = "0.25.0"
 # ---
 
 serde_with = { version = "3.0", features = ["base64"] }
+
+
+panduza-mqtt = { git = "https://github.com/Panduza/mqtt.git" }

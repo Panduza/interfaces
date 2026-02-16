@@ -1,4 +1,4 @@
-use panduza_helpers::PzaMqttClient;
+use panduza_mqtt::PzaMqttClient;
 
 use super::PowerSupplyClient;
 

@@ -1,6 +1,6 @@
 use crate::hello::HelloPayload;
 use crate::payloads::InterfaceStatus;
-use panduza_helpers::PzaMqttClient;
+use panduza_mqtt::PzaMqttClient;
 use std::{fmt::Debug, sync::Arc};
 use tokio::sync::broadcast;
 use tokio::sync::broadcast::Receiver as BroadcastReceiver;

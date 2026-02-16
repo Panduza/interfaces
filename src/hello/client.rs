@@ -1,5 +1,5 @@
 use bytes::Bytes;
-use panduza_helpers::PzaMqttClient;
+use panduza_mqtt::PzaMqttClient;
 use std::collections::HashMap;
 use std::sync::Arc;
 

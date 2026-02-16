@@ -6,7 +6,7 @@ use crate::hello::HelloPayload;
 use crate::HeartbeatClient;
 use crate::HeartbeatEvent;
 use bytes::Bytes;
-use panduza_helpers::PzaMqttClient;
+use panduza_mqtt::PzaMqttClient;
 use std::sync::Arc;
 use std::time::Duration;
 use tokio::sync::broadcast;

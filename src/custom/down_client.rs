@@ -1,5 +1,5 @@
 use crate::payloads::JsonPayload;
-use panduza_helpers::PzaMqttClient;
+use panduza_mqtt::PzaMqttClient;
 
 pub struct DownClient {
     mqtt_client: PzaMqttClient,

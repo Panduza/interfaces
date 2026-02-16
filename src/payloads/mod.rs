@@ -49,5 +49,5 @@ pub trait JsonPayload: Sized + Serialize + DeserializeOwned {
 
 /// Generate a random 5-character PZA ID
 pub fn generate_pza_id() -> PzaId {
-    panduza_helpers::generate_random_string(5)
+    panduza_mqtt::generate_random_string(5)
 }

@@ -1,5 +1,5 @@
 use super::DhcpServerClient;
-use panduza_helpers::PzaMqttClient;
+use panduza_mqtt::PzaMqttClient;
 
 #[derive(Default)]
 /// Builder pattern for creating DhcpServerClient instances
