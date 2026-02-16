@@ -1,0 +1,63 @@
+use schemars::JsonSchema;
+use serde::{Deserialize, Serialize};
+
+use crate::{
+    custom::{SerialEndpointConfig, SerialOverUsbEndpointConfig},
+    payloads::{JsonPayload, PzaPayload},
+    PzaId,
+};
+
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, JsonSchema)]
+pub enum SerialEndpoint {
+    /// Modbus RTU endpoint
+    #[serde(rename = "serial")]
+    Serial(SerialEndpointConfig),
+    /// Modbus RTU over USB endpoint
+    #[serde(rename = "serial-over-usb")]
+    SerialOverUsb(SerialOverUsbEndpointConfig),
+}
+
+/// Serial configuration payload
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct SerialConfigPayload {
+    /// PZA identifier
+    pub pza_id: String,
+
+    /// Serial endpoint configuration
+    pub endpoint: SerialEndpoint,
+
+    /// Targeted serial slave ID
+    pub unit_id: u8,
+}
+
+impl PartialEq for SerialConfigPayload {
+    fn eq(&self, other: &Self) -> bool {
+        self.endpoint == other.endpoint && self.unit_id == other.unit_id
+    }
+}
+
+impl PzaPayload for SerialConfigPayload {
+    fn pza_id(&self) -> &String {
+        &self.pza_id
+    }
+}
+
+impl JsonPayload for SerialConfigPayload {}
+
+impl SerialConfigPayload {
+    pub fn from_endpoint_and_unit_id(endpoint: SerialEndpoint, unit_id: u8) -> Self {
+        SerialConfigPayload {
+            pza_id: super::generate_pza_id(),
+            endpoint,
+            unit_id,
+        }
+    }
+
+    pub fn from_other_as_response(other: &Self, pza_id: PzaId) -> Self {
+        SerialConfigPayload {
+            pza_id: pza_id,
+            endpoint: other.endpoint.clone(),
+            unit_id: other.unit_id,
+        }
+    }
+}
