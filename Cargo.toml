@@ -1,0 +1,41 @@
+[package]
+name = "panduza-interfaces"
+version = "0.1.0"
+edition = "2021"
+
+
+[lib]
+path = "src/lib.rs"
+name = "panduza_interfaces"
+
+
+[dependencies]
+
+# ---
+# JSON schema generation
+schemars = "1.2.0"
+chrono = { version = "0.4.42", features = ["serde"] }
+# ---
+bytes = "1.11.0"
+# ---
+# Async runtime
+tokio = { version = "1.48.0", features = ["full"] }
+# ---
+# Error handling library
+anyhow = "1.0.100"
+# Serialization framework
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+# ---
+# Trace instrumentation at disabled levels will be skipped and will not even be present
+# in the resulting binary unless the verbosity level is specified dynamically.
+# This level is configured separately for release and debug builds.
+tracing = { version = "0.1.43", features = [
+    # "max_level_trace",
+    "release_max_level_info",
+] }
+# MQTT async client
+rumqttc = "0.25.0"
+# ---
+
+serde_with = { version = "3.0", features = ["base64"] }
