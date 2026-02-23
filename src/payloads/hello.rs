@@ -2,8 +2,78 @@ use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+pub struct AttributeInfo {
+    r#type: String,
+    payload_1: String,
+
+    #[serde(skip_serializing_if = "Option::is_none")]
+    payload_2: Option<String>,
+    
+    topic_1: String,
+
+    #[serde(skip_serializing_if = "Option::is_none")]
+    topic_2: Option<String>,
+}
+
+impl AttributeInfo {
+
+    pub fn new_up(topic: String, payload: String) -> Self {
+        Self {
+            r#type: "up".to_string(),
+            payload_1: payload,
+            payload_2: None,
+            topic_1: topic,
+            topic_2: None,
+        }
+    }
+
+    pub fn new_down(topic: String, payload: String) -> Self {
+        Self {
+            r#type: "down".to_string(),
+            payload_1: payload,
+            payload_2: None,
+            topic_1: topic,
+            topic_2: None,
+        }
+    }
+
+    pub fn new_dual_sync(topic_1: String, payload_1: String, topic_2: String, payload_2: String) -> Self {
+        Self {
+            r#type: "dual_sync".to_string(),
+            payload_1,
+            payload_2: Some(payload_2),
+            topic_1,
+            topic_2: Some(topic_2),
+        }
+    }
+
+    pub fn new_dual_async(topic_1: String, payload_1: String, topic_2: String, payload_2: String) -> Self {
+        Self {
+            r#type: "dual_async".to_string(),
+            payload_1,
+            payload_2: Some(payload_2),
+            topic_1,
+            topic_2: Some(topic_2),
+        }
+    }
+
+}
+
+
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
 pub struct InterfaceStructure {
-    // user-defined structure
+    attributes: Vec<AttributeInfo>
+}
+
+impl InterfaceStructure {
+    pub fn new() -> Self {
+        Self { attributes: Vec::new() }
+    }
+
+    pub fn add_attribute(mut self, attribute: AttributeInfo) -> Self {
+        self.attributes.push(attribute);
+        self
+    }
 }
 
 /// Status of a power supply instance
